@@ -28,16 +28,4 @@ The implementation focuses on **logic clarity**, **state management**, and **cle
 
 ---
 
-## ♜ Rook Movement Logic
-
-A rook can move:
-- Horizontally along the **same row**
-- Vertically along the **same column**
-
-The logic checks whether a given cell lies in the same row or column as the selected cell.
-
-```js
-const RookMove = (row, col) => {
-    if (!selected) return;
-    return selected?.row === row || selected?.col === col;
-};
+## to learn completely go to ->  https://hashnode.com/post/cmjsu1yj2000a02jx3pfae28z
