@@ -1,16 +1,43 @@
-# React + Vite
+# Chessboard with Rook Movement (React + Tailwind CSS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project implements an interactive chessboard using **React** and **Tailwind CSS**, where clicking on a cell highlights all valid **rook moves** from that position.
 
-Currently, two official plugins are available:
+The implementation focuses on **logic clarity**, **state management**, and **clean UI rendering**, making it suitable for learning purposes and technical interviews.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 📌 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Dynamically renders an **8 × 8 chessboard**
+- Alternating cell colors to resemble a real chessboard
+- Click on any cell to:
+  - Select the cell
+  - Highlight all valid rook moves
+- Click the same cell again to **deselect** it (toggle behavior)
+- Uses Tailwind CSS for styling and highlights
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🧠 Core Concepts Used
+
+- React functional components
+- `useState` for state management
+- 2D array (matrix) rendering
+- Conditional rendering and styling
+- Chess movement logic (rook)
+
+---
+
+## ♜ Rook Movement Logic
+
+A rook can move:
+- Horizontally along the **same row**
+- Vertically along the **same column**
+
+The logic checks whether a given cell lies in the same row or column as the selected cell.
+
+```js
+const RookMove = (row, col) => {
+    if (!selected) return;
+    return selected?.row === row || selected?.col === col;
+};
